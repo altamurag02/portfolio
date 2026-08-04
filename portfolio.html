@@ -1,0 +1,505 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Giuseppe Altamura — Data Science &amp; AI</title>
+<meta name="description" content="Giuseppe Altamura — Junior Data Scientist &amp; AI Developer. Portfolio, projects and background.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#10202E;
+    --ink-soft:#1B3242;
+    --paper:#F5F3EE;
+    --paper-dim:#EDE9DF;
+    --sea:#2F6E75;
+    --sea-light:#5C9BA1;
+    --amber:#D98C3B;
+    --slate:#5B6B76;
+    --line:#D8D3C7;
+    --line-dark:#2A4152;
+    --radius:2px;
+    --maxw:1040px;
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  @media (prefers-reduced-motion: reduce){
+    html{scroll-behavior:auto;}
+    *{animation-duration:0.01ms !important; transition-duration:0.01ms !important;}
+  }
+  body{
+    margin:0;
+    background:var(--paper);
+    color:var(--ink);
+    font-family:'Inter',sans-serif;
+    font-size:16px;
+    line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+  }
+  h1,h2,h3{
+    font-family:'Fraunces',serif;
+    font-weight:600;
+    line-height:1.08;
+    margin:0;
+    letter-spacing:-0.01em;
+  }
+  .mono{
+    font-family:'IBM Plex Mono',monospace;
+    letter-spacing:0.04em;
+    text-transform:uppercase;
+    font-size:0.72rem;
+  }
+  a{color:inherit;}
+  .wrap{max-width:var(--maxw); margin:0 auto; padding:0 28px;}
+  :focus-visible{outline:2px solid var(--amber); outline-offset:3px;}
+
+  /* ---------- nav ---------- */
+  header.site{
+    position:sticky; top:0; z-index:40;
+    background:rgba(245,243,238,0.92);
+    backdrop-filter:blur(6px);
+    border-bottom:1px solid var(--line);
+  }
+  .navrow{
+    display:flex; align-items:center; justify-content:space-between;
+    padding:16px 28px; max-width:var(--maxw); margin:0 auto;
+  }
+  .brand{
+    font-family:'Fraunces',serif; font-weight:600; font-size:1.05rem;
+    display:flex; align-items:center; gap:8px; text-decoration:none;
+  }
+  .brand .dot{width:7px; height:7px; border-radius:50%; background:var(--amber); display:inline-block;}
+  nav.links{display:flex; gap:28px;}
+  nav.links a{
+    font-family:'IBM Plex Mono',monospace; font-size:0.74rem; letter-spacing:0.06em;
+    text-transform:uppercase; text-decoration:none; color:var(--slate);
+    padding-bottom:3px; border-bottom:1px solid transparent;
+  }
+  nav.links a:hover{color:var(--ink); border-color:var(--amber);}
+  .navToggle{display:none; background:none; border:none; cursor:pointer; padding:4px;}
+  .navToggle span{display:block; width:22px; height:2px; background:var(--ink); margin:5px 0;}
+
+  /* ---------- voyage rail (signature element) ---------- */
+  .rail{
+    position:fixed; left:20px; top:50%; transform:translateY(-50%);
+    z-index:30; display:flex; flex-direction:column; align-items:center;
+    height:280px; justify-content:space-between;
+  }
+  .rail .track{
+    position:absolute; left:50%; top:0; bottom:0; width:1px;
+    background:var(--line); transform:translateX(-50%);
+  }
+  .rail .boat{
+    position:absolute; left:50%; transform:translate(-50%,-50%);
+    top:0%; transition:top 0.25s ease-out; font-size:13px; color:var(--sea);
+  }
+  .rail .stop{
+    width:6px; height:6px; border-radius:50%; background:var(--line-dark);
+    opacity:0.35; position:relative; z-index:2; cursor:pointer;
+  }
+  .rail .stop.active{background:var(--amber); opacity:1;}
+  .rail .stoplabel{
+    position:absolute; left:16px; top:50%; transform:translateY(-50%);
+    font-family:'IBM Plex Mono',monospace; font-size:0.62rem; letter-spacing:0.05em;
+    color:var(--slate); white-space:nowrap; opacity:0; transition:opacity 0.15s;
+  }
+  .rail .stop:hover .stoplabel, .rail .stop.active .stoplabel{opacity:1;}
+  @media (max-width:1180px){ .rail{display:none;} }
+
+  /* ---------- hero ---------- */
+  .hero{position:relative; overflow:hidden; background:var(--ink); color:var(--paper);}
+  .hero .horizon{
+    position:absolute; left:0; right:0; top:62%; height:1px; background:var(--line-dark);
+  }
+  .hero .swell{
+    position:absolute; left:0; right:0; bottom:0; height:38%; opacity:0.5;
+  }
+  .hero-inner{
+    position:relative; z-index:2; max-width:var(--maxw); margin:0 auto;
+    padding:120px 28px 90px; 
+  }
+  .eyebrow{
+    color:var(--sea-light); margin-bottom:22px; display:flex; align-items:center; gap:10px;
+  }
+  .eyebrow::before{content:''; width:26px; height:1px; background:var(--sea-light); display:inline-block;}
+  h1.name{font-size:clamp(2.6rem,6vw,4.4rem); color:var(--paper);}
+  .role{
+    font-family:'IBM Plex Mono',monospace; color:var(--amber); font-size:1.05rem;
+    margin-top:14px; letter-spacing:0.01em;
+  }
+  .lede{max-width:520px; margin-top:26px; color:#C9D2D6; font-size:1.02rem;}
+  .cta-row{display:flex; gap:14px; margin-top:38px; flex-wrap:wrap;}
+  .btn{
+    font-family:'IBM Plex Mono',monospace; font-size:0.76rem; letter-spacing:0.05em;
+    text-transform:uppercase; text-decoration:none; padding:13px 22px;
+    border-radius:var(--radius); display:inline-block; transition:transform 0.15s, background 0.15s;
+  }
+  .btn.primary{background:var(--amber); color:var(--ink);}
+  .btn.primary:hover{background:#EDA25E; transform:translateY(-1px);}
+  .btn.ghost{border:1px solid var(--line-dark); color:var(--paper);}
+  .btn.ghost:hover{border-color:var(--sea-light); color:var(--sea-light);}
+
+  .coords{
+    position:absolute; right:28px; bottom:28px; z-index:2;
+    font-family:'IBM Plex Mono',monospace; font-size:0.68rem; color:var(--sea-light);
+    text-align:right; line-height:1.7; opacity:0.85;
+  }
+  @media(max-width:640px){ .coords{display:none;} }
+
+  /* ---------- sections ---------- */
+  section{padding:88px 0;}
+  section.alt{background:var(--paper-dim);}
+  .section-head{display:flex; align-items:baseline; gap:18px; margin-bottom:44px;}
+  .section-num{font-family:'IBM Plex Mono',monospace; font-size:0.74rem; color:var(--sea);}
+  .section-head h2{font-size:clamp(1.6rem,3vw,2.1rem);}
+  .rule{border:none; border-top:1px solid var(--line); margin:0 0 44px;}
+
+  /* about */
+  .about-grid{display:grid; grid-template-columns:1.3fr 1fr; gap:56px;}
+  @media(max-width:760px){ .about-grid{grid-template-columns:1fr;} }
+  .about-grid p{color:var(--slate); margin:0 0 16px;}
+  .about-grid p strong{color:var(--ink);}
+  .info-card{
+    border:1px solid var(--line); padding:24px; background:var(--paper);
+  }
+  .info-card .row{display:flex; justify-content:space-between; padding:9px 0; border-bottom:1px solid var(--line); font-size:0.9rem;}
+  .info-card .row:last-child{border-bottom:none;}
+  .info-card .row span:first-child{color:var(--slate); font-family:'IBM Plex Mono',monospace; font-size:0.72rem; text-transform:uppercase; letter-spacing:0.05em;}
+
+  /* timeline (experience + education) */
+  .tl-item{display:grid; grid-template-columns:170px 1fr; gap:28px; padding:26px 0; border-top:1px solid var(--line);}
+  .tl-item:last-child{border-bottom:1px solid var(--line);}
+  @media(max-width:640px){ .tl-item{grid-template-columns:1fr; gap:6px;} }
+  .tl-date{font-family:'IBM Plex Mono',monospace; font-size:0.75rem; color:var(--sea); padding-top:3px;}
+  .tl-body h3{font-size:1.15rem; margin-bottom:4px;}
+  .tl-org{color:var(--amber); font-family:'IBM Plex Mono',monospace; font-size:0.78rem; margin-bottom:10px; display:block;}
+  .tl-body p{color:var(--slate); margin:0; max-width:600px;}
+  .grade{
+    display:inline-block; margin-top:12px; font-family:'IBM Plex Mono',monospace;
+    font-size:0.7rem; color:var(--ink); background:var(--paper-dim); border:1px solid var(--line);
+    padding:4px 9px;
+  }
+
+  /* skills */
+  .skills-grid{display:grid; grid-template-columns:1fr 1fr; gap:56px;}
+  @media(max-width:760px){ .skills-grid{grid-template-columns:1fr;} }
+  .skill-group h3{font-size:0.95rem; font-family:'IBM Plex Mono',monospace; text-transform:uppercase; letter-spacing:0.05em; color:var(--slate); font-weight:500; margin-bottom:18px;}
+  .skill-tags{display:flex; flex-wrap:wrap; gap:10px; margin-bottom:24px;}
+  .skill-tag{
+    font-family:'IBM Plex Mono',monospace; font-size:0.8rem; letter-spacing:0.01em;
+    border:1px solid var(--line); background:var(--paper); color:var(--ink);
+    padding:8px 14px; position:relative; padding-left:22px;
+  }
+  .skill-tag::before{
+    content:''; position:absolute; left:9px; top:50%; transform:translateY(-50%);
+    width:5px; height:5px; border-radius:50%; background:var(--sea);
+  }
+  .skill-note{color:var(--slate); font-size:0.85rem; margin:-8px 0 24px;}
+  .soft-list{list-style:none; padding:0; margin:0;}
+  .soft-list li{
+    padding:16px 0; border-top:1px solid var(--line); 
+  }
+  .soft-list li:last-child{border-bottom:1px solid var(--line);}
+  .soft-list b{display:block; font-family:'IBM Plex Mono',monospace; font-size:0.78rem; text-transform:uppercase; letter-spacing:0.04em; color:var(--ink); margin-bottom:6px;}
+  .soft-list span{color:var(--slate); font-size:0.92rem;}
+
+  /* projects */
+  .proj-grid{display:grid; grid-template-columns:1fr 1fr; gap:24px;}
+  @media(max-width:760px){ .proj-grid{grid-template-columns:1fr;} }
+  .proj-card{border:1px solid var(--line); background:var(--paper); padding:28px; display:flex; flex-direction:column;}
+  .proj-tag{font-family:'IBM Plex Mono',monospace; font-size:0.68rem; color:var(--sea); text-transform:uppercase; letter-spacing:0.05em; margin-bottom:12px;}
+  .proj-card h3{font-size:1.2rem; margin-bottom:10px;}
+  .proj-card p{color:var(--slate); flex-grow:1; margin:0 0 16px;}
+  .stack-row{display:flex; gap:8px; flex-wrap:wrap; margin-bottom:16px;}
+  .chip{font-family:'IBM Plex Mono',monospace; font-size:0.65rem; border:1px solid var(--line); padding:3px 8px; color:var(--slate); text-transform:uppercase;}
+  .proj-link{font-family:'IBM Plex Mono',monospace; font-size:0.76rem; color:var(--amber); text-decoration:none; border-bottom:1px solid var(--amber); align-self:flex-start;}
+
+  /* certifications */
+  .cert-row{display:flex; justify-content:space-between; align-items:baseline; padding:20px 0; border-top:1px solid var(--line); gap:20px; flex-wrap:wrap;}
+  .cert-row:last-child{border-bottom:1px solid var(--line);}
+  .cert-row h3{font-size:1.02rem;}
+  .cert-meta{font-family:'IBM Plex Mono',monospace; font-size:0.72rem; color:var(--slate); margin-top:4px;}
+
+  /* contact / footer */
+  footer{background:var(--ink); color:var(--paper); padding:80px 0 40px;}
+  .contact-head{max-width:560px; margin-bottom:48px;}
+  .contact-head h2{color:var(--paper); font-size:clamp(1.7rem,3.5vw,2.4rem); margin-bottom:16px;}
+  .contact-head p{color:#B9C3C8;}
+  .contact-links{display:flex; gap:34px; flex-wrap:wrap; margin-bottom:60px;}
+  .contact-links a{
+    font-family:'IBM Plex Mono',monospace; font-size:0.85rem; text-decoration:none;
+    color:var(--paper); border-bottom:1px solid var(--line-dark); padding-bottom:4px;
+  }
+  .contact-links a:hover{border-color:var(--amber); color:var(--amber);}
+  .footbar{display:flex; justify-content:space-between; padding-top:24px; border-top:1px solid var(--line-dark); font-family:'IBM Plex Mono',monospace; font-size:0.68rem; color:var(--slate); flex-wrap:wrap; gap:8px;}
+
+  @media(max-width:900px){
+    nav.links{display:none;}
+    .navToggle{display:block;}
+    nav.links.open{
+      display:flex; flex-direction:column; position:absolute; top:100%; left:0; right:0;
+      background:var(--paper); padding:16px 28px 24px; border-bottom:1px solid var(--line); gap:16px;
+    }
+  }
+</style>
+</head>
+<body>
+
+<div class="rail" id="rail">
+  <div class="track"></div>
+  <div class="boat" id="boat">⛵</div>
+  <div class="stop" data-target="#about"><span class="stoplabel">About</span></div>
+  <div class="stop" data-target="#experience"><span class="stoplabel">Experience</span></div>
+  <div class="stop" data-target="#education"><span class="stoplabel">Education</span></div>
+  <div class="stop" data-target="#skills"><span class="stoplabel">Skills</span></div>
+  <div class="stop" data-target="#projects"><span class="stoplabel">Projects</span></div>
+  <div class="stop" data-target="#contact"><span class="stoplabel">Contact</span></div>
+</div>
+
+<header class="site">
+  <div class="navrow">
+    <a href="#top" class="brand"><span class="dot"></span> Giuseppe Altamura</a>
+    <nav class="links" id="navLinks">
+      <a href="#about">About</a>
+      <a href="#experience">Experience</a>
+      <a href="#education">Education</a>
+      <a href="#skills">Skills</a>
+      <a href="#projects">Projects</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <button class="navToggle" id="navToggle" aria-label="Open menu"><span></span><span></span><span></span></button>
+  </div>
+</header>
+
+<section class="hero" id="top">
+  <div class="horizon"></div>
+  <svg class="swell" viewBox="0 0 1000 200" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+    <path d="M0,60 C150,110 350,10 500,60 C650,110 850,10 1000,60 L1000,200 L0,200 Z" fill="#1B3242"></path>
+    <path d="M0,90 C150,130 350,50 500,90 C650,130 850,50 1000,90 L1000,200 L0,200 Z" fill="#152838"></path>
+  </svg>
+  <div class="hero-inner">
+    <div class="eyebrow mono">Fisciano, Italy → London, UK</div>
+    <h1 class="name">Giuseppe<br>Altamura</h1>
+    <div class="role">Junior Data Scientist &amp; AI Developer</div>
+    <p class="lede">MSc student in Data Science &amp; AI, first‑class‑equivalent Computer Science graduate (94/110), and Google AI‑certified. I build working ML and data projects end to end — not just coursework. Looking for my first Data / AI role in London.</p>
+    <div class="cta-row">
+      <a class="btn primary" href="#projects">View projects</a>
+      <a class="btn ghost" href="#contact">Get in touch</a>
+    </div>
+  </div>
+  <div class="coords mono">40.7730° N, 14.7910° E<br>Currently charting a course to 51.5072° N</div>
+</section>
+
+<section id="about">
+  <div class="wrap">
+    <div class="section-head"><span class="section-num mono">01</span><h2>About</h2></div>
+    <hr class="rule">
+    <div class="about-grid">
+      <div>
+        <p>I'm a Computer Science graduate (94/110, University of Salerno) now reading for a <strong>Master's in Data Science and AI</strong>, focused on machine learning, data engineering and building AI‑driven solutions for real problems rather than toy examples.</p>
+        <p>My first taste of professional software came through a front‑end internship at <strong>Totem Digitali</strong>, where I learned to turn structured coursework into shipped, working code under senior developers. Since then I've kept building — a relational‑database application with a small team, and, most recently, an independent AI assistant project for DJs.</p>
+        <p>I work well under pressure, prefer building in a team, and I'm methodical about deadlines — traits that come as much from four years of competitive sailing and football as from university projects.</p>
+      </div>
+      <div class="info-card">
+        <div class="row"><span>Based in</span><span>Nocera Superiore (SA), Italy</span></div>
+        <div class="row"><span>Relocating to</span><span>London, UK</span></div>
+        <div class="row"><span>Right to work</span><span>EU citizen — Skilled Worker visa required</span></div>
+        <div class="row"><span>Email</span><span>altamurag02@gmail.com</span></div>
+        <div class="row"><span>Languages</span><span>Italian (native), English (B2)</span></div>
+        <div class="row"><span>Open to</span><span>Junior Data / AI roles</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="alt" id="experience">
+  <div class="wrap">
+    <div class="section-head"><span class="section-num mono">02</span><h2>Experience</h2></div>
+    <hr class="rule">
+    <div class="tl-item">
+      <div class="tl-date mono">Jan 2024 — Jun 2024</div>
+      <div class="tl-body">
+        <h3>Front‑End Development Intern</h3>
+        <span class="tl-org">Totem Digitali · IT Company</span>
+        <p>Hands‑on training under senior developers, building a working foundation in HTML5 and CSS and moving from structured learning to contributing on real, delivered projects.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="education">
+  <div class="wrap">
+    <div class="section-head"><span class="section-num mono">03</span><h2>Education</h2></div>
+    <hr class="rule">
+
+    <div class="tl-item">
+      <div class="tl-date mono">2025/26 — Expected Jul 2027</div>
+      <div class="tl-body">
+        <h3>MSc, Data Science and Artificial Intelligence</h3>
+        <span class="tl-org">University of Salerno, Fisciano (Italy)</span>
+        <p>Machine learning, AI, data engineering and advanced analytics — data processing, predictive modelling, software development and applied AI system design.</p>
+        <span class="grade">Average grade: 28/30</span>
+      </div>
+    </div>
+
+    <div class="tl-item">
+      <div class="tl-date mono">2020/21 — 2024/25</div>
+      <div class="tl-body">
+        <h3>BSc, Computer Science</h3>
+        <span class="tl-org">University of Salerno, Fisciano (Italy)</span>
+        <p>Principles of modern information‑processing and transmission systems, their architectures, and programming methods.</p>
+        <span class="grade">Final grade: 94/110 — Average: 25/30</span>
+      </div>
+    </div>
+
+    <div class="tl-item">
+      <div class="tl-date mono">2015 — 2020</div>
+      <div class="tl-body">
+        <h3>Scientific High School Diploma</h3>
+        <span class="tl-org">Bonaventura Rescigno Scientific High School</span>
+        <p>Science‑focused curriculum with a solid grounding in the humanities.</p>
+        <span class="grade">Final grade: 72/100</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="alt" id="skills">
+  <div class="wrap">
+    <div class="section-head"><span class="section-num mono">04</span><h2>Skills</h2></div>
+    <hr class="rule">
+    <div class="skills-grid">
+      <div>
+        <div class="skill-group">
+          <h3>Core stack</h3>
+          <div class="skill-tags">
+            <span class="skill-tag">Python</span>
+            <span class="skill-tag">Java</span>
+            <span class="skill-tag">SQL</span>
+            <span class="skill-tag">MySQL</span>
+          </div>
+          <h3>Also working with</h3>
+          <div class="skill-tags">
+            <span class="skill-tag">C</span>
+            <span class="skill-tag">C#</span>
+            <span class="skill-tag">HTML5</span>
+            <span class="skill-tag">CSS</span>
+          </div>
+        </div>
+      </div>
+      <div>
+        <div class="skill-group">
+          <h3>Working style</h3>
+          <ul class="soft-list">
+            <li><b>Teamwork</b><span>More productive in a team — I build positive working relationships and contribute directly to shared goals.</span></li>
+            <li><b>Meeting deadlines</b><span>I prioritise tasks by what advances the objective fastest, and plan backward from the deadline.</span></li>
+            <li><b>Stress management</b><span>I stay focused on priorities under pressure and don't pass tension on to colleagues.</span></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="projects">
+  <div class="wrap">
+    <div class="section-head"><span class="section-num mono">05</span><h2>Projects</h2></div>
+    <hr class="rule">
+    <div class="proj-grid">
+      <div class="proj-card">
+        <div class="proj-tag mono">Bachelor's team project</div>
+        <h3>Relational Database Manager</h3>
+        <p>Built with a 3‑person team, inspired by "Squid Game": a Java application to manage a relational database. I coded the internal‑operations features and wrote the project documentation.</p>
+        <div class="stack-row">
+          <span class="chip">Java</span><span class="chip">java.sql.*</span><span class="chip">MySQL</span>
+        </div>
+      </div>
+      <div class="proj-card">
+        <div class="proj-tag mono">Independent · MSc project</div>
+        <h3>AI Assistant for DJs</h3>
+        <p>An independent project exploring how AI techniques can support music selection, playlist management and live performance assistance for DJs.</p>
+        <div class="stack-row">
+          <span class="chip">AI</span><span class="chip">Applied ML</span>
+        </div>
+        <a class="proj-link" href="https://docs.google.com/presentation/d/1rQpV3N2cvquvaLz9LlcXODJm0aWHKbmQ/edit?usp=sharing" target="_blank" rel="noopener">View presentation ↗</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="alt" id="certifications">
+  <div class="wrap">
+    <div class="section-head"><span class="section-num mono">06</span><h2>Certifications</h2></div>
+    <hr class="rule">
+    <div class="cert-row">
+      <div>
+        <h3>Google AI Professional Certificate</h3>
+        <div class="cert-meta">Google &amp; Coursera</div>
+      </div>
+      <div class="cert-meta">June 2026</div>
+    </div>
+    <div class="cert-row">
+      <div>
+        <h3>Overview of Generative AI &amp; Digital Tools</h3>
+        <div class="cert-meta">Randstad</div>
+      </div>
+      <div class="cert-meta">Foundational course</div>
+    </div>
+  </div>
+</section>
+
+<footer id="contact">
+  <div class="wrap">
+    <div class="contact-head">
+      <div class="eyebrow mono" style="color:var(--sea-light);">07 — Get in touch</div>
+      <h2>Moving to London — let's talk.</h2>
+      <p>Open to junior Data Science / AI opportunities. Happy to relocate, interview remotely, or meet in person.</p>
+    </div>
+    <div class="contact-links">
+      <a href="mailto:altamurag02@gmail.com">altamurag02@gmail.com ↗</a>
+      <a href="#" id="linkedinLink">LinkedIn ↗</a>
+      <a href="#" id="githubLink">GitHub ↗</a>
+    </div>
+    <div class="footbar">
+      <span>© 2026 Giuseppe Altamura</span>
+      <span>Built for the London job search</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+  // mobile nav toggle
+  document.getElementById('navToggle').addEventListener('click',()=>{
+    document.getElementById('navLinks').classList.toggle('open');
+  });
+  document.querySelectorAll('nav.links a').forEach(a=>a.addEventListener('click',()=>{
+    document.getElementById('navLinks').classList.remove('open');
+  }));
+
+  // voyage rail: scroll spy + boat position
+  const stops = document.querySelectorAll('.rail .stop');
+  const boat = document.getElementById('boat');
+  const sections = Array.from(stops).map(s=>document.querySelector(s.dataset.target));
+  stops.forEach(s=>s.addEventListener('click',()=>{
+    document.querySelector(s.dataset.target).scrollIntoView({behavior:'smooth'});
+  }));
+
+  function updateRail(){
+    const railHeight = document.getElementById('rail').offsetHeight;
+    let activeIdx = 0;
+    sections.forEach((sec,i)=>{
+      if(sec && sec.getBoundingClientRect().top < window.innerHeight*0.5) activeIdx = i;
+    });
+    stops.forEach((s,i)=>s.classList.toggle('active', i===activeIdx));
+    const pct = activeIdx/(stops.length-1);
+    boat.style.top = (pct*100)+'%';
+  }
+  window.addEventListener('scroll', updateRail, {passive:true});
+  updateRail();
+
+</script>
+
+</body>
+</html>
